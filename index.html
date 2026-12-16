@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pastoral Care System — 60-Second Parish Walkthrough | Laetare Consult</title>
+  <meta name="description" content="Experience how South African Roman Catholic parishes organise pastoral care, send 7:00 AM WhatsApp birthday greetings, and prepare diocesan census reports in minutes.">
+
+  <link rel="canonical" href="https://YOUR-GITHUB-USERNAME.github.io/pastoral-care-walkthrough/">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/favicon-512.png">
+
+  <!-- Open Graph / WhatsApp Link Preview Metadata -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_ZA">
+  <meta property="og:site_name" content="Pastoral Care System — by Laetare Consult">
+  <meta property="og:title" content="Pastoral Care System — 60-Second Parish Walkthrough">
+  <meta property="og:description" content="A 60-second interactive walkthrough for South African Catholic parishes: 7:00 AM WhatsApp birthday greetings, clear family records, and one-click diocesan census snapshots.">
+  <meta property="og:url" content="https://YOUR-GITHUB-USERNAME.github.io/pastoral-care-walkthrough/">
+  <meta property="og:image" content="https://YOUR-GITHUB-USERNAME.github.io/pastoral-care-walkthrough/assets/og-preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pastoral Care System — 60-Second Parish Walkthrough">
+  <meta name="twitter:description" content="Experience the Pastoral Care System for South African Catholic parishes in under 60 seconds.">
+  <meta name="twitter:image" content="https://YOUR-GITHUB-USERNAME.github.io/pastoral-care-walkthrough/assets/og-preview.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-lockup" href="#top" aria-label="Pastoral Care System by Laetare Consult">
+        <span class="brand-logo-wrap">
+          <img
+            class="brand-logo"
+            src="assets/laetare-logo.png"
+            alt="Laetare Consult"
+            width="500"
+            height="293"
+          >
+        </span>
+        <span class="brand-lockup-text">
+          Pastoral Care System
+          <span class="brand-lockup-sub">by Laetare Consult</span>
+        </span>
+      </a>
+      <nav class="header-nav" aria-label="Walkthrough sections">
+        <a href="#beat-01">01 Reality</a>
+        <a href="#beat-02">02 Warmth</a>
+        <a href="#beat-03">03 Records</a>
+        <a href="#beat-04">04 Continuity</a>
+        <a href="#beat-05">05 Lent Offer</a>
+      </nav>
+    </div>
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+    </div>
+  </header>
+
+  <section class="personalise-bar" aria-label="Personalise this walkthrough">
+    <div class="container">
+      <p class="personalise-intro">
+        Personalise the previews below with your own parish details (updates live as you type):
+      </p>
+      <div class="personalise-grid">
+        <div class="field-group">
+          <label for="parish-name">Parish Name</label>
+          <input
+            class="field-input"
+            id="parish-name"
+            name="parishName"
+            type="text"
+            value="St Joseph's Parish"
+            maxlength="60"
+            autocomplete="organization"
+          >
+        </div>
+        <div class="field-group">
+          <label for="priest-signature">Priest Signature</label>
+          <input
+            class="field-input"
+            id="priest-signature"
+            name="priestSignature"
+            type="text"
+            value="Fr Mthembu"
+            maxlength="40"
+            autocomplete="name"
+          >
+        </div>
+        <button class="reset-btn" id="reset-personalisation" type="button" hidden>
+          Reset defaults
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <main id="top">
+    <!-- Beat 01: The Everyday Reality -->
+    <section class="beat" id="beat-01" aria-labelledby="beat-01-heading">
+      <div class="container">
+        <figure class="beat-media">
+          <img
+            src="assets/beat1-parish-office.webp"
+            alt="A parish priest working through stacked paper registers and binders at his desk while a young family walks past the open doorway"
+            width="1200"
+            height="675"
+            loading="eager"
+            fetchpriority="high"
+          >
+        </figure>
+        <p class="beat-eyebrow tabular">01  THE EVERYDAY REALITY</p>
+        <h1 class="beat-title" id="beat-01-heading">
+          Good parishes rarely lack goodwill. They lack a quiet system that remembers everyone.
+        </h1>
+        <p class="beat-copy">
+          Between Sunday Masses, pastoral visits, and parish administration, paper registers pile up, WhatsApp groups grow noisy, and newcomers quietly slip through the cracks.
+        </p>
+
+        <div class="interactive-card">
+          <div class="segmented-control" role="tablist" aria-label="Compare parish administration reality">
+            <button
+              class="segmented-tab"
+              id="tab-current"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              aria-controls="panel-current"
+            >
+              Current Reality (Paper &amp; Scattered Groups)
+            </button>
+            <button
+              class="segmented-tab"
+              id="tab-system"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-system"
+            >
+              With Pastoral Care System
+            </button>
+          </div>
+
+          <div id="panel-current" role="tabpanel" aria-labelledby="tab-current">
+            <ul class="comparison-list">
+              <li class="comparison-item">
+                <span class="comparison-label">Newcomer follow-up</span>
+                <p class="comparison-text">
+                  A welcome slip sits in a tray behind other notices for three weeks before anyone phones the family.
+                </p>
+              </li>
+              <li class="comparison-item">
+                <span class="comparison-label">Birthday acknowledgement</span>
+                <p class="comparison-text">
+                  Only parishioners whose dates happen to be remembered get a message; quiet elders feel overlooked.
+                </p>
+              </li>
+              <li class="comparison-item">
+                <span class="comparison-label">Diocesan census return</span>
+                <p class="comparison-text">
+                  You and the parish secretary spend a full weekend counting baptism books and old spreadsheets by hand.
+                </p>
+              </li>
+            </ul>
+          </div>
+
+          <div id="panel-system" role="tabpanel" aria-labelledby="tab-system" hidden>
+            <ul class="comparison-list">
+              <li class="comparison-item">
+                <span class="comparison-label">Newcomer follow-up</span>
+                <p class="comparison-text">
+                  A 30-day New Member alert appears on the dashboard so <span data-priest-signature>Fr Mthembu</span> or a leader follows up promptly.
+                </p>
+              </li>
+              <li class="comparison-item">
+                <span class="comparison-label">Birthday acknowledgement</span>
+                <p class="comparison-text">
+                  Every recorded parishioner receives a warm 7:00 AM WhatsApp greeting from <span data-parish-name>St Joseph's Parish</span> without extra work.
+                </p>
+              </li>
+              <li class="comparison-item">
+                <span class="comparison-label">Diocesan census return</span>
+                <p class="comparison-text">
+                  Filter by Baptised, Section, Ministry, or Family and print clean totals in minutes.
+                </p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Beat 02: Keeping in Touch & Pastoral Warmth -->
+    <section class="beat beat--warm" id="beat-02" aria-labelledby="beat-02-heading">
+      <div class="container">
+        <figure class="beat-media">
+          <img
+            src="assets/beat2-pastoral-warmth.webp"
+            alt="A smiling parishioner at her breakfast table reading a 7:00 AM birthday message from her parish on her smartphone"
+            width="1200"
+            height="675"
+            loading="lazy"
+          >
+        </figure>
+        <p class="beat-eyebrow tabular">02  PASTORAL WARMTH</p>
+        <h2 class="beat-title" id="beat-02-heading">
+          Acknowledge every parishioner without adding to your weekly workload.
+        </h2>
+        <ul class="capability-list">
+          <li>
+            <strong>Dashboard Alerts:</strong> Automatic 7-day Birthday and Wedding Anniversary alerts, plus 30-day New Member alerts so newcomers are never missed.
+          </li>
+          <li>
+            <strong>Automated Morning WhatsApp:</strong> Sends warm 7:00 AM birthday wishes and parish announcements automatically, with WhatsApp messaging costs absorbed in your subscription.
+          </li>
+          <li>
+            <strong>Built-in Group Email &amp; SMS:</strong> Message parishioners individually or by Association, Ministry, or Neighbourhood.
+          </li>
+        </ul>
+
+        <div class="interactive-card">
+          <button
+            class="btn-primary"
+            id="preview-wa-btn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="wa-preview"
+          >
+            Preview 7:00 AM Birthday Message
+          </button>
+
+          <div class="whatsapp-preview" id="wa-preview" hidden aria-live="polite">
+            <div class="whatsapp-header">
+              <span data-parish-name>St Joseph's Parish</span>
+              <span class="whatsapp-header-sub">Automated Morning WhatsApp Preview</span>
+            </div>
+            <div class="whatsapp-thread">
+              <div class="wa-bubble wa-bubble--outgoing">
+                <div class="wa-sender">
+                  <span><span data-parish-name>St Joseph's Parish</span></span>
+                  <span class="wa-time tabular">07:00</span>
+                </div>
+                <p class="wa-body">
+                  Good morning Mrs Ndlovu. Wishing you a blessed and joyful birthday from all of us at <span data-parish-name>St Joseph's Parish</span>. May God's grace walk with you and your family in the year ahead. Warm regards, <span data-priest-signature>Fr Mthembu</span>.
+                </p>
+              </div>
+              <div class="wa-bubble wa-bubble--incoming" id="wa-reply" hidden>
+                <div class="wa-sender">
+                  <span>Mrs Thandiwe Ndlovu</span>
+                  <span class="wa-time tabular">07:14</span>
+                </div>
+                <p class="wa-body">
+                  Thank you so much <span data-priest-signature>Fr Mthembu</span>. You made my morning — I did not expect a message so early. See you at Mass on Sunday.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Beat 03: Effortless Records & One-Click Reports -->
+    <section class="beat" id="beat-03" aria-labelledby="beat-03-heading">
+      <div class="container">
+        <figure class="beat-media">
+          <img
+            src="assets/beat3-records-continuity.webp"
+            alt="A parish priest and parish secretary calmly reviewing clean parishioner records on a laptop while parishioners greet one another outside the window"
+            width="1200"
+            height="675"
+            loading="lazy"
+          >
+        </figure>
+        <p class="beat-eyebrow tabular">03  RECORDS &amp; REPORTING</p>
+        <h2 class="beat-title" id="beat-03-heading">
+          Know your flock and prepare diocesan reports in minutes, not weekends.
+        </h2>
+        <ul class="capability-list">
+          <li>
+            <strong>Parishioner &amp; Family Profiles:</strong> Personal details, Neighbourhood or Section, Associations, Ministries, linked family relationships, and Member Notes.
+          </li>
+          <li>
+            <strong>Admin &amp; Census Reports:</strong> General Member Roll filterable by Baptised, Neighbourhood or Section, Ministry, and Association, alongside a linked Family Report.
+          </li>
+        </ul>
+
+        <div class="interactive-card">
+          <div class="filter-bar" role="group" aria-label="Filter sample parish register">
+            <button class="filter-pill" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter-pill" type="button" data-filter="baptised" aria-pressed="false">Baptised</button>
+            <button class="filter-pill" type="button" data-filter="ministry" aria-pressed="false">Choir / Ministry</button>
+            <button class="filter-pill" type="button" data-filter="section-a" aria-pressed="false">Section A</button>
+          </div>
+
+          <p class="register-meta tabular" id="register-count" aria-live="polite">
+            Showing 5 of 5 sample parishioners
+          </p>
+
+          <table class="register-table">
+            <thead>
+              <tr>
+                <th scope="col">Parishioner</th>
+                <th scope="col">Section</th>
+                <th scope="col">Ministry / Association</th>
+                <th scope="col">Baptised</th>
+                <th scope="col">Household</th>
+              </tr>
+            </thead>
+            <tbody id="register-tbody">
+              <tr data-baptised="true" data-ministry="true" data-section="section-a">
+                <td class="cell-name" data-label="Parishioner">Thandiwe Ndlovu</td>
+                <td data-label="Section">Section A</td>
+                <td data-label="Ministry">Choir, Catholic Women's League</td>
+                <td data-label="Baptised">Yes</td>
+                <td class="tabular" data-label="Household">Family of 4</td>
+              </tr>
+              <tr data-baptised="true" data-ministry="true" data-section="section-a">
+                <td class="cell-name" data-label="Parishioner">Sipho Khumalo</td>
+                <td data-label="Section">Section A</td>
+                <td data-label="Ministry">Parish Council, Lector</td>
+                <td data-label="Baptised">Yes</td>
+                <td class="tabular" data-label="Household">Family of 3</td>
+              </tr>
+              <tr data-baptised="true" data-ministry="true" data-section="section-b">
+                <td class="cell-name" data-label="Parishioner">Priya Naidoo</td>
+                <td data-label="Section">Section B</td>
+                <td data-label="Ministry">Choir</td>
+                <td data-label="Baptised">Yes</td>
+                <td class="tabular" data-label="Household">Family of 2</td>
+              </tr>
+              <tr data-baptised="false" data-ministry="true" data-section="section-a">
+                <td class="cell-name" data-label="Parishioner">Lukas van der Merwe</td>
+                <td data-label="Section">Section A</td>
+                <td data-label="Ministry">Hospitality Ministry</td>
+                <td data-label="Baptised">RCIA (In preparation)</td>
+                <td class="tabular" data-label="Household">Family of 1</td>
+              </tr>
+              <tr data-baptised="true" data-ministry="false" data-section="section-b">
+                <td class="cell-name" data-label="Parishioner">Nomsa Dlamini</td>
+                <td data-label="Section">Section B</td>
+                <td data-label="Ministry">St Vincent de Paul</td>
+                <td data-label="Baptised">Yes</td>
+                <td class="tabular" data-label="Household">Family of 5</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="census-actions">
+            <button
+              class="btn-secondary"
+              id="census-toggle-btn"
+              type="button"
+              aria-expanded="false"
+              aria-controls="census-snapshot"
+            >
+              Generate Census Snapshot
+            </button>
+          </div>
+
+          <div class="census-snapshot" id="census-snapshot" hidden aria-live="polite">
+            <h3 class="census-title tabular">
+              <span data-parish-name>St Joseph's Parish</span> — Diocesan Census Snapshot (7 March 2027)
+            </h3>
+            <p class="census-subtitle" id="census-filter-label">
+              Filter applied: All sample parishioners
+            </p>
+            <div class="census-metrics">
+              <div class="census-metric">
+                <span class="census-metric-value tabular" id="census-total">5</span>
+                <span class="census-metric-label">Members matched</span>
+              </div>
+              <div class="census-metric">
+                <span class="census-metric-value tabular" id="census-baptised">4</span>
+                <span class="census-metric-label">Baptised</span>
+              </div>
+              <div class="census-metric">
+                <span class="census-metric-value tabular" id="census-ministry">4</span>
+                <span class="census-metric-label">Active in ministries</span>
+              </div>
+              <div class="census-metric">
+                <span class="census-metric-value tabular" id="census-household">15</span>
+                <span class="census-metric-label">Linked household members</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Beat 04: Built for Parish Continuity -->
+    <section class="beat beat--warm" id="beat-04" aria-labelledby="beat-04-heading">
+      <div class="container">
+        <p class="beat-eyebrow tabular">04  PARISH CONTINUITY</p>
+        <h2 class="beat-title" id="beat-04-heading">
+          Your parish secretary runs the daily updates; you keep clear oversight.
+        </h2>
+        <ul class="capability-list">
+          <li>
+            <strong>Role-Based User Management:</strong> Create tailored User Groups so your parish secretary manages daily records while the Parish Priest retains full visibility, protecting institutional memory across leadership transitions.
+          </li>
+          <li>
+            <strong>Monthly Activity Summary:</strong> Receive a concise monthly email summary of automated WhatsApp messages delivered and active parish records.
+          </li>
+          <li>
+            <strong>Optional Financial Module:</strong> When your parish is ready, capture financial transactions, budgets, and bulk Member Pledge Statements—never forced on day one.
+          </li>
+        </ul>
+
+        <div class="interactive-card">
+          <div class="segmented-control" role="tablist" aria-label="Switch parish oversight perspective">
+            <button
+              class="segmented-tab"
+              id="tab-priest-view"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              aria-controls="panel-priest-view"
+            >
+              Parish Priest (Monthly Oversight)
+            </button>
+            <button
+              class="segmented-tab"
+              id="tab-secretary-view"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-secretary-view"
+            >
+              Parish Secretary (Daily Updates)
+            </button>
+          </div>
+
+          <div class="oversight-panel" id="panel-priest-view" role="tabpanel" aria-labelledby="tab-priest-view">
+            <div class="summary-header">
+              <h3 class="summary-header-title">
+                Monthly Activity Summary — <span data-parish-name>St Joseph's Parish</span>
+              </h3>
+              <p class="summary-header-sub">
+                Prepared for <span data-priest-signature>Fr Mthembu</span> · February 2027
+              </p>
+            </div>
+            <div class="summary-metrics">
+              <div class="summary-stat">
+                <span class="summary-stat-value tabular">312</span>
+                <span class="summary-stat-label">Active parishioner profiles</span>
+              </div>
+              <div class="summary-stat">
+                <span class="summary-stat-value tabular">29</span>
+                <span class="summary-stat-label">7:00 AM WhatsApp greetings sent</span>
+              </div>
+              <div class="summary-stat">
+                <span class="summary-stat-value tabular">6</span>
+                <span class="summary-stat-label">Newcomer alerts flagged</span>
+              </div>
+            </div>
+            <p class="summary-note">
+              All pastoral records remain safely with <span data-parish-name>St Joseph's Parish</span> across staff and clergy transitions.
+            </p>
+          </div>
+
+          <div class="oversight-panel" id="panel-secretary-view" role="tabpanel" aria-labelledby="tab-secretary-view" hidden>
+            <div class="summary-header">
+              <h3 class="summary-header-title">
+                Secretary Workspace — <span data-parish-name>St Joseph's Parish</span>
+              </h3>
+              <p class="summary-header-sub">
+                Daily administration with Priest oversight by <span data-priest-signature>Fr Mthembu</span>
+              </p>
+            </div>
+            <ul class="comparison-list">
+              <li class="comparison-item">
+                <span class="comparison-label">Daily record updates</span>
+                <p class="comparison-text">
+                  Add new families after Sunday Mass, update phone numbers, and link Associations or Ministries in one screen.
+                </p>
+              </li>
+              <li class="comparison-item">
+                <span class="comparison-label">Permission boundaries</span>
+                <p class="comparison-text">
+                  Dedicated Secretary login handles routine communication and rolls, while <span data-priest-signature>Fr Mthembu</span> retains full oversight and optional financial controls.
+                </p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Beat 05: Easy Week-1 Start & Lent/Easter 2027 Offer -->
+    <section class="beat" id="beat-05" aria-labelledby="beat-05-heading">
+      <div class="container">
+        <p class="beat-eyebrow tabular">05  LENT &amp; EASTER 2027 OFFER</p>
+        <h2 class="beat-title" id="beat-05-heading">
+          Start with 20 to 50 leaders this week—capture the full parish at Easter.
+        </h2>
+
+        <ol class="setup-strip">
+          <li class="setup-step">
+            <span class="setup-step-num tabular">STEP 01</span>
+            <h3 class="setup-step-title">Week 1 (Minimum Viable Register)</h3>
+            <p class="setup-step-copy">
+              We help you load 20 to 50 parish council and ministry leaders first so morning birthday messages start working immediately.
+            </p>
+          </li>
+          <li class="setup-step">
+            <span class="setup-step-num tabular">STEP 02</span>
+            <h3 class="setup-step-title tabular">Palm Sunday &amp; Easter (21–28 March 2027)</h3>
+            <p class="setup-step-copy">
+              We supply ready-to-print forms and a WhatsApp Google Form link for effortless congregation capture during peak attendance.
+            </p>
+          </li>
+          <li class="setup-step">
+            <span class="setup-step-num tabular">STEP 03</span>
+            <h3 class="setup-step-title">Ongoing Support</h3>
+            <p class="setup-step-copy">
+              Remote training via Google Meet or Microsoft Teams (and face-to-face in Durban) for you and your parish secretary.
+            </p>
+          </li>
+        </ol>
+
+        <div class="offer-box">
+          <h3 class="offer-title">Lent &amp; Easter 2027 Parish Offer</h3>
+          <ul class="offer-list">
+            <li>
+              <strong>Deadline:</strong> Respond by <strong class="tabular">Laetare Sunday (7 March 2027)</strong>.
+            </li>
+            <li>
+              <strong>Free Setup &amp; Data Collection Guidance</strong> included for your parish team.
+            </li>
+            <li>
+              <strong>2 Months Free:</strong> If you choose not to continue, <strong>you keep all your parish data</strong>.
+            </li>
+            <li>
+              <strong class="tabular">R 399,00 per month</strong> thereafter (WhatsApp messages included; optional discounted annual billing available).
+            </li>
+            <li>
+              <strong>Proven Track Record:</strong> Trusted by South African Catholic parishes since 2016, including 6 in the Archdiocese of Durban.
+            </li>
+          </ul>
+        </div>
+
+        <div class="cta-row">
+          <a
+            class="btn-primary"
+            id="cta-book-demo"
+            href="https://wa.me/27768750296?text=Good%20day%20Dr%20Nyamunda.%20I%20would%20like%20to%20book%20a%2015-minute%20remote%20demo%20of%20the%20Pastoral%20Care%20System%20for%20St%20Joseph's%20Parish%20(Fr%20Mthembu)."
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Book a 15-Minute Remote Demo
+          </a>
+          <a
+            class="btn-secondary"
+            id="cta-forward-secretary"
+            href="https://wa.me/?text=Please%20have%20a%20look%20at%20this%2060-second%20walkthrough%20of%20the%20Pastoral%20Care%20System%20for%20St%20Joseph's%20Parish%3A%20https%3A%2F%2FYOUR-GITHUB-USERNAME.github.io%2Fpastoral-care-walkthrough%2F"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Forward to Your Parish Secretary on WhatsApp
+          </a>
+        </div>
+        <p class="cta-fallback">
+          Prefer email?
+          <a
+            id="cta-email-demo"
+            href="mailto:john@laetare.co.za?subject=15-Minute%20Pastoral%20Care%20System%20Demo%20%E2%80%94%20St%20Joseph's%20Parish"
+          >Send a demo request to john@laetare.co.za</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-lockup">
+        <span class="brand-logo-wrap brand-logo-wrap--warm">
+          <img
+            class="brand-logo"
+            src="assets/laetare-logo.png"
+            alt="Laetare Consult"
+            width="500"
+            height="293"
+            loading="lazy"
+          >
+        </span>
+        <p class="footer-title">Pastoral Care System — by Laetare Consult</p>
+      </div>
+      <p class="footer-meta">
+        Dr John Nyamunda · Principal Consultant · Laetare Consult (Pty) Ltd · Reg. 2023/893275/07 · 23 Somme Road, Musgrave, Durban, 4001 · <a href="mailto:john@laetare.co.za">john@laetare.co.za</a> · <a class="tabular" href="tel:+27768750296">+27 76 875 0296</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
