@@ -239,6 +239,7 @@ a:hover {
   font-weight: 700;
   color: var(--lc-brand-teal);
   cursor: pointer;
+  white-space: nowrap;
   flex-shrink: 0;
 }
 
@@ -252,7 +253,7 @@ a:hover {
 
 .field-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
 }
 
@@ -271,6 +272,7 @@ a:hover {
 
 .field-input {
   width: 100%;
+  min-width: 0;
   min-height: 44px;
   padding: 6px 10px;
   background-color: var(--lc-paper);
@@ -445,7 +447,7 @@ a:hover {
 /* Segmented Controls (Card 1 & Card 4) */
 .segmented-control {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 4px;
   padding: 3px;
   background-color: var(--lc-paper-warm);
@@ -473,6 +475,26 @@ a:hover {
   color: var(--lc-brand-blue);
   border-color: var(--lc-hairline);
   box-shadow: var(--lc-shadow-subtle);
+}
+
+/* Prominent callout styling for "Benefit of the System" so it is not overlooked */
+.segmented-tab--callout[aria-selected="false"] {
+  background-color: var(--lc-paper);
+  border: 1.5px solid var(--lc-brand-teal);
+  color: var(--lc-brand-teal);
+  font-weight: 700;
+}
+
+.segmented-tab--callout[aria-selected="false"]:hover {
+  border-color: var(--lc-brand-blue);
+  color: var(--lc-brand-blue);
+}
+
+.segmented-tab--callout[aria-selected="true"] {
+  background-color: var(--lc-brand-blue);
+  border-color: var(--lc-brand-blue);
+  color: #FFFFFF;
+  font-weight: 700;
 }
 
 .compact-list {
@@ -892,6 +914,12 @@ a:hover {
 }
 
 /* Tablet & Desktop Refinements */
+@media (min-width: 480px) {
+  .field-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (min-width: 640px) {
   .container {
     padding-inline: 24px;

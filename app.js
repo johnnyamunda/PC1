@@ -238,7 +238,7 @@
     if (!contextDrawer || !toggleDrawerBtn) return;
     contextDrawer.hidden = !open;
     toggleDrawerBtn.setAttribute("aria-expanded", String(open));
-    toggleDrawerBtn.textContent = open ? "Close" : "Edit";
+    toggleDrawerBtn.textContent = open ? "Close" : "Personalise Demo";
   }
 
   if (toggleDrawerBtn && contextDrawer) {
@@ -406,8 +406,8 @@
   }
 
   initTabGroup(
-    [document.getElementById("tab-system"), document.getElementById("tab-current")].filter(Boolean),
-    [document.getElementById("panel-system"), document.getElementById("panel-current")].filter(Boolean)
+    [document.getElementById("tab-current"), document.getElementById("tab-system")].filter(Boolean),
+    [document.getElementById("panel-current"), document.getElementById("panel-system")].filter(Boolean)
   );
 
   initTabGroup(
