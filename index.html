@@ -33,7 +33,7 @@
   <script src="app.js" defer></script>
 </head>
 <body id="top">
-  <!-- Minimal Guided Walkthrough Header (Clickable Logo Returns Home) -->
+  <!-- Merged Slim Header + Collapsible Personalisation Drawer + Tappable 5-Step Rail -->
   <header class="deck-header">
     <div class="container header-row">
       <a class="brand-lockup" href="#top" data-go-home aria-label="Return to Home — Pastoral Care System by Laetare Consult">
@@ -52,37 +52,22 @@
         </span>
       </a>
 
-      <div class="header-controls">
-        <span class="step-counter tabular" id="step-counter" aria-live="polite">1 / 5</span>
-        <button class="skip-offer-btn" id="skip-to-offer" type="button">
-          Skip to Offer
-        </button>
-      </div>
+      <button
+        class="header-edit-btn"
+        id="toggle-drawer-btn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="context-drawer"
+      >
+        Personalise Demo
+      </button>
     </div>
-    <div class="progress-track" aria-hidden="true">
-      <div class="progress-fill" id="progress-fill"></div>
-    </div>
-  </header>
 
-  <!-- Collapsed Personalisation Pill + Optional Inline Drawer -->
-  <section class="context-bar" aria-label="Parish preview details">
-    <div class="container">
-      <div class="context-pill-row">
-        <p class="context-summary">
-          Previewing: <strong data-parish-name>St Joseph's Parish</strong> · <span data-priest-signature>Fr Mthembu</span>
+    <div class="context-drawer" id="context-drawer" hidden>
+      <div class="container">
+        <p class="drawer-intro">
+          Previewing with <strong data-parish-name>St Joseph's Parish</strong> · <span data-priest-signature>Fr Mthembu</span>
         </p>
-        <button
-          class="pill-edit-btn"
-          id="toggle-drawer-btn"
-          type="button"
-          aria-expanded="false"
-          aria-controls="context-drawer"
-        >
-          Personalise Demo
-        </button>
-      </div>
-
-      <div class="context-drawer" id="context-drawer" hidden>
         <div class="field-row">
           <div class="field-group">
             <label for="parish-name">Parish Name</label>
@@ -113,7 +98,32 @@
         </div>
       </div>
     </div>
-  </section>
+
+    <nav class="step-rail-wrap" aria-label="Walkthrough steps">
+      <div class="container step-rail">
+        <button class="step-seg" type="button" data-step-btn="0" data-state="active" aria-current="step">
+          <span class="step-seg-bar" aria-hidden="true"></span>
+          <span class="step-seg-label"><span class="step-seg-num tabular">1 </span>Admin</span>
+        </button>
+        <button class="step-seg" type="button" data-step-btn="1" data-state="todo">
+          <span class="step-seg-bar" aria-hidden="true"></span>
+          <span class="step-seg-label"><span class="step-seg-num tabular">2 </span>7:00</span>
+        </button>
+        <button class="step-seg" type="button" data-step-btn="2" data-state="todo">
+          <span class="step-seg-bar" aria-hidden="true"></span>
+          <span class="step-seg-label"><span class="step-seg-num tabular">3 </span>Reports</span>
+        </button>
+        <button class="step-seg" type="button" data-step-btn="3" data-state="todo">
+          <span class="step-seg-bar" aria-hidden="true"></span>
+          <span class="step-seg-label"><span class="step-seg-num tabular">4 </span>Roles</span>
+        </button>
+        <button class="step-seg" type="button" data-step-btn="4" data-state="todo">
+          <span class="step-seg-bar" aria-hidden="true"></span>
+          <span class="step-seg-label"><span class="step-seg-num tabular">5 </span>Offer</span>
+        </button>
+      </div>
+    </nav>
+  </header>
 
   <!-- Single-Screen Step-by-Step Card Stage -->
   <main class="deck-main" id="deck-stage">
@@ -130,29 +140,17 @@
         </p>
 
         <div class="stage-frame">
-          <div class="stage-visual" id="stage-1-visual">
-            <div class="stage-trigger-bar">
-              <button class="stage-trigger-btn" type="button" data-open-demo="1">
-                Check: How the System transforms Parish Admin
-              </button>
-            </div>
-            <img
-              class="stage-img"
-              src="assets/beat1-parish-office.webp"
-              alt="A parish priest at a desk stacked with paper registers while parishioners pass the doorway"
-              width="1200"
-              height="675"
-              loading="eager"
-              fetchpriority="high"
-            >
-          </div>
+          <img
+            class="stage-banner-img"
+            src="assets/beat1-parish-office.webp"
+            alt="A parish priest at a desk stacked with paper registers while parishioners pass the doorway"
+            width="1200"
+            height="675"
+            loading="eager"
+            fetchpriority="high"
+          >
 
-          <div class="stage-demo" id="stage-1-demo" hidden>
-            <div class="demo-topbar">
-              <span class="demo-heading">Daily Parish Reality</span>
-              <button class="swap-back-btn" type="button" data-close-demo="1">Back</button>
-            </div>
-
+          <div class="stage-demo">
             <div class="segmented-control" role="tablist" aria-label="Compare before and after">
               <button
                 class="segmented-tab"
@@ -211,6 +209,11 @@
             </div>
           </div>
         </div>
+
+        <blockquote class="proof-quote">
+          <p class="proof-quote-text">"It has made work easy—even loading the information became easy."</p>
+          <footer class="proof-quote-cite">— <strong>Fr Sfiso Mpanza</strong>, Holy Trinity (Musgrave)</footer>
+        </blockquote>
       </section>
 
       <!-- Card 2 / 5: 7:00 AM Pastoral Warmth -->
@@ -224,50 +227,103 @@
         </p>
 
         <div class="stage-frame">
-          <div class="stage-visual" id="stage-2-visual">
-            <div class="stage-trigger-bar">
-              <button class="stage-trigger-btn" id="open-wa-demo" type="button" data-open-demo="2">
-                Send 7:00 AM Birthday Preview
-              </button>
-            </div>
-            <img
-              class="stage-img"
-              src="assets/beat2-pastoral-warmth.webp"
-              alt="A smiling parishioner reading a morning birthday greeting on her phone at breakfast"
-              width="1200"
-              height="675"
-              loading="lazy"
-            >
-          </div>
+          <img
+            class="stage-banner-img"
+            src="assets/beat2-pastoral-warmth.webp"
+            alt="A smiling parishioner reading a morning birthday greeting on her phone at breakfast"
+            width="1200"
+            height="675"
+            loading="lazy"
+          >
 
-          <div class="stage-demo" id="stage-2-demo" hidden aria-live="polite">
-            <div class="demo-topbar">
-              <span class="demo-heading"><span data-parish-name>St Joseph's Parish</span> · Morning WhatsApp</span>
-              <button class="swap-back-btn" type="button" data-close-demo="2">Back</button>
-            </div>
-
-            <div class="wa-thread">
-              <div class="wa-bubble wa-bubble--outgoing">
-                <div class="wa-meta">
-                  <span data-parish-name>St Joseph's Parish</span>
-                  <span class="wa-time tabular">07:00</span>
+          <div class="stage-demo">
+            <div class="inline-personalise">
+              <p class="inline-personalise-label">Try it with your own parish name:</p>
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="c2-parish-name">Parish Name</label>
+                  <input
+                    class="field-input"
+                    id="c2-parish-name"
+                    type="text"
+                    value="St Joseph's Parish"
+                    maxlength="60"
+                    autocomplete="organization"
+                  >
                 </div>
-                <p class="wa-text">
-                  Good morning Mrs Ndlovu. Wishing you a blessed birthday from <span data-parish-name>St Joseph's Parish</span>. May God's grace walk with your family this year. — <span data-priest-signature>Fr Mthembu</span>
-                </p>
+                <div class="field-group">
+                  <label for="c2-priest-signature">Priest</label>
+                  <input
+                    class="field-input"
+                    id="c2-priest-signature"
+                    type="text"
+                    value="Fr Mthembu"
+                    maxlength="40"
+                    autocomplete="name"
+                  >
+                </div>
               </div>
-              <div class="wa-bubble" id="wa-reply" hidden>
-                <div class="wa-meta">
-                  <span>Mrs Thandiwe Ndlovu</span>
-                  <span class="wa-time tabular">07:14</span>
+            </div>
+
+            <div class="wa-frame" aria-live="polite">
+              <div class="wa-frame-header">
+                <div class="wa-header-meta">
+                  <span class="wa-header-parish" data-parish-name>St Joseph's Parish</span>
+                  <span class="wa-header-sub tabular">07:00 Automated Greeting</span>
                 </div>
-                <p class="wa-text">
-                  Thank you <span data-priest-signature>Fr Mthembu</span>. You made my morning—see you at Mass on Sunday.
-                </p>
+                <span class="wa-status-badge" id="wa-status-badge">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M3 13L7 17L15 7M10 17L21 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span id="wa-status-text">Delivered</span>
+                </span>
+              </div>
+
+              <div class="wa-thread">
+                <div class="wa-bubble wa-bubble--outgoing">
+                  <p class="wa-text">
+                    Good morning Mrs Ndlovu. Wishing you a blessed birthday from <strong data-parish-name>St Joseph's Parish</strong>. May God's grace walk with your family this year. — <strong data-priest-signature>Fr Mthembu</strong>
+                  </p>
+                  <div class="wa-out-meta tabular">
+                    <span>07:00</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M3 13L7 17L15 7M10 17L21 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </div>
+                </div>
+
+                <div class="wa-typing" id="wa-typing" hidden>
+                  Mrs Ndlovu is replying…
+                </div>
+
+                <div class="wa-bubble wa-bubble--incoming" id="wa-reply">
+                  <div class="wa-meta">
+                    <span>Mrs Thandiwe Ndlovu</span>
+                    <span class="wa-time tabular">07:14</span>
+                  </div>
+                  <p class="wa-text">
+                    Thank you <span data-priest-signature>Fr Mthembu</span>. You made my morning—see you at Mass on Sunday.
+                  </p>
+                </div>
+              </div>
+
+              <div class="wa-frame-footer">
+                <button class="wa-replay-btn" id="wa-replay-btn" type="button">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M4 12A8 8 0 1 1 6.3 17.6M4 12V7M4 12H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  Replay 7:00 AM Send
+                </button>
+                <span class="wa-holiday-note">Works on public holidays</span>
               </div>
             </div>
           </div>
         </div>
+
+        <blockquote class="proof-quote">
+          <p class="proof-quote-text">"Positive feedback from parishioners was immediate on receiving welcome and birthday messages."</p>
+          <footer class="proof-quote-cite">— <strong>Fr Sabelo Mkhize</strong>, St Vincent's (Pelham, PMB)</footer>
+        </blockquote>
       </section>
 
       <!-- Card 3 / 5: Instant Records & Diocesan Census -->
@@ -277,32 +333,20 @@
           Diocesan census figures and other reports, available all the time.
         </h2>
         <p class="card-lead">
-          Families linked by Neighbourhood, Ministry, Association, and Baptism status.
+          Filter by group, watch totals update, and tap any row for a pastoral snapshot.
         </p>
 
         <div class="stage-frame">
-          <div class="stage-visual" id="stage-3-visual">
-            <div class="stage-trigger-bar">
-              <button class="stage-trigger-btn" type="button" data-open-demo="3">
-                See Sample Reports &amp; Census
-              </button>
-            </div>
-            <img
-              class="stage-img"
-              src="assets/beat3-records-continuity.webp"
-              alt="A priest and parish secretary calmly reviewing clean parish records together"
-              width="1200"
-              height="675"
-              loading="lazy"
-            >
-          </div>
+          <img
+            class="stage-banner-img"
+            src="assets/beat3-records-continuity.webp"
+            alt="A priest and parish secretary calmly reviewing clean parish records together"
+            width="1200"
+            height="675"
+            loading="lazy"
+          >
 
-          <div class="stage-demo" id="stage-3-demo" hidden>
-            <div class="demo-topbar">
-              <span class="demo-heading"><span data-parish-name>St Joseph's Parish</span> · 7 March 2027</span>
-              <button class="swap-back-btn" type="button" data-close-demo="3">Back</button>
-            </div>
-
+          <div class="stage-demo">
             <div class="filter-row" role="group" aria-label="Filter parish reports and census">
               <button class="filter-pill" type="button" data-filter="all" aria-pressed="true">All</button>
               <button class="filter-pill" type="button" data-filter="male" aria-pressed="false">Male</button>
@@ -313,9 +357,12 @@
             </div>
 
             <div class="census-bar" aria-live="polite">
-              <p class="census-bar-title tabular" id="census-view-title">
-                All Parishioners — 480 Members
-              </p>
+              <div class="census-bar-head">
+                <p class="census-bar-title tabular" id="census-view-title">
+                  All Parishioners — 480 Members
+                </p>
+                <span class="census-date tabular">7 March 2027</span>
+              </div>
               <div class="census-grid tabular">
                 <div class="census-cell">
                   <span class="census-num" id="census-baptised">442</span>
@@ -336,6 +383,29 @@
               </div>
             </div>
 
+            <div class="proportion-bars">
+              <div class="bar-group">
+                <div class="bar-meta tabular">
+                  <span class="bar-name">Baptised</span>
+                  <span class="bar-val bar-val--blue" id="bar-baptised-label">92% (442 / 480)</span>
+                </div>
+                <div class="bar-track" aria-hidden="true">
+                  <div class="bar-fill bar-fill--blue" id="bar-baptised" style="width: 92%"></div>
+                </div>
+              </div>
+
+              <div class="bar-group">
+                <div class="bar-meta tabular">
+                  <span class="bar-name">Active in Ministry</span>
+                  <span class="bar-val bar-val--teal" id="bar-ministry-label">26% (124 / 480)</span>
+                </div>
+                <div class="bar-track" aria-hidden="true">
+                  <div class="bar-fill bar-fill--teal" id="bar-ministry" style="width: 26%"></div>
+                </div>
+              </div>
+            </div>
+
+            <p class="register-hint">Tap a row for a pastoral snapshot:</p>
             <ul class="mini-register" id="register-list"></ul>
           </div>
         </div>
@@ -415,6 +485,11 @@
             </div>
           </div>
         </div>
+
+        <blockquote class="proof-quote">
+          <p class="proof-quote-text">"With a few clicks the Parish Secretary and I view, update and report accurately."</p>
+          <footer class="proof-quote-cite">— <strong>Fr Richard Njanje SAC</strong>, St Peter's (Point, Durban)</footer>
+        </blockquote>
       </section>
 
       <!-- Card 5 / 5: Claim Lent & Easter 2027 Offer -->
@@ -424,21 +499,105 @@
           Collect your full parish at Easter.
         </h2>
 
-        <div class="offer-box">
-          <ul class="offer-list">
-            <li>
-              <strong>Respond by <span class="tabular">Laetare Sunday (7 March 2027)</span></strong>
-            </li>
-            <li>
-              <strong>2 Months Free + Free Setup</strong> — an easy opportunity to test, and keep all your parish data if you stop
-            </li>
-            <li>
-              <strong class="tabular">R 399,00 / month</strong> thereafter (WhatsApp included; annual discount available)
-            </li>
-            <li>
-              <strong>Trusted since 2016</strong> in South Africa, by Durban parishes
-            </li>
-          </ul>
+        <!-- 4-Parish Endorsement Strip (replaces generic trust line) -->
+        <div class="parish-trust-strip" aria-label="Endorsed by Archdiocese of Durban parishes">
+          <p class="trust-eyebrow">Trusted by Archdiocese of Durban Parishes</p>
+          <div class="parish-chip-row">
+            <span class="parish-chip">Our Lady of Lourdes (10 yrs)</span>
+            <span class="parish-chip">Holy Trinity (Musgrave)</span>
+            <span class="parish-chip">St Peter's (Point)</span>
+            <span class="parish-chip">St Vincent's (PMB)</span>
+          </div>
+          <p class="trust-quote">
+            "Used in my parish for 10 years… recommended by the Diocesan Stewardship Committee."
+            <span class="trust-cite">— <strong>Fr Desmond Nair</strong>, Our Lady of Lourdes (Westville)</span>
+          </p>
+          <button
+            class="refs-trigger-btn"
+            id="open-refs-btn"
+            type="button"
+            aria-haspopup="dialog"
+            aria-controls="refs-modal"
+          >
+            Read priest references (4)
+          </button>
+        </div>
+
+        <!-- Visual 3-Stop Zero-Risk Timeline -->
+        <div class="offer-timeline" aria-label="Zero-risk Lent and Easter 2027 offer timeline">
+          <div class="timeline-stop">
+            <div class="timeline-axis" aria-hidden="true">
+              <span class="timeline-dot tabular">1</span>
+              <span class="timeline-line"></span>
+            </div>
+            <div class="timeline-card">
+              <div class="timeline-top">
+                <span class="timeline-date tabular">Before 7 March 2027</span>
+                <span class="timeline-chip tabular">R 0</span>
+              </div>
+              <p class="timeline-title">Free Setup &amp; Test</p>
+              <p class="timeline-desc">Respond by Laetare Sunday to test with sample records—no upfront admin.</p>
+            </div>
+          </div>
+
+          <div class="timeline-stop">
+            <div class="timeline-axis" aria-hidden="true">
+              <span class="timeline-dot timeline-dot--teal tabular">2</span>
+              <span class="timeline-line"></span>
+            </div>
+            <div class="timeline-card">
+              <div class="timeline-top">
+                <span class="timeline-date tabular">10 February–28 March 2027</span>
+                <span class="timeline-chip timeline-chip--teal">2 Months Free</span>
+              </div>
+              <p class="timeline-title">Lent to Easter Capture</p>
+              <p class="timeline-desc">Print forms + WhatsApp Google Form link at peak attendance.</p>
+            </div>
+          </div>
+
+          <div class="timeline-stop">
+            <div class="timeline-axis" aria-hidden="true">
+              <span class="timeline-dot tabular">3</span>
+              <span class="timeline-line"></span>
+            </div>
+            <div class="timeline-card">
+              <div class="timeline-top">
+                <span class="timeline-date tabular">From Month 3</span>
+                <span class="timeline-chip tabular" id="timeline-price-chip">R 399,00 / mo</span>
+              </div>
+              <p class="timeline-title">Stay or Export Anytime</p>
+              <p class="timeline-desc">WhatsApp costs included—or keep all your parish data if you stop.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Billing View Toggle -->
+        <div class="billing-toggle">
+          <div class="segmented-control" role="tablist" aria-label="Billing view">
+            <button
+              class="segmented-tab tabular"
+              id="bill-monthly"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              aria-controls="bill-note"
+            >
+              Monthly · R 399,00/mo
+            </button>
+            <button
+              class="segmented-tab"
+              id="bill-annual"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="bill-note"
+            >
+              Annual · Discount Available
+            </button>
+          </div>
+          <p class="bill-note" id="bill-note">
+            Month-to-month after your 2 free months. Automated birthday WhatsApp messages included.
+          </p>
         </div>
 
         <button
@@ -555,5 +714,58 @@
       </button>
     </div>
   </nav>
+
+  <!-- Optional Priest References Modal (Text excerpts only; zero PDFs hosted publicly) -->
+  <div class="modal-backdrop" id="refs-modal" role="dialog" aria-modal="true" aria-labelledby="refs-modal-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="refs-modal-title">Signed Priest References (4)</h2>
+          <p class="modal-sub">Excerpts from Archdiocese of Durban parish letters</p>
+        </div>
+        <button class="modal-close-btn" id="close-refs-btn" type="button">Close</button>
+      </div>
+
+      <div class="modal-body">
+        <article class="ref-card">
+          <p class="ref-quote">"John has worked closely with me in the development of the Pastoral Care software, which I have been using in my parish for the past 10 years. The Diocesan Stewardship Committee has recommended his software to parishes."</p>
+          <p class="ref-cite"><strong>Fr Desmond Nair</strong> · Parish of Our Lady of Lourdes, Westville · <span class="tabular">May 2025</span></p>
+        </article>
+
+        <article class="ref-card">
+          <p class="ref-quote">"As a newly appointed Parish Priest, getting to know parishioners and their skills takes time. It has made work easy, and even loading the information became easy."</p>
+          <p class="ref-cite"><strong>Rev. Fr Sfiso Mpanza</strong> · Holy Trinity Catholic Parish, Musgrave · <span class="tabular">May 2025</span></p>
+        </article>
+
+        <article class="ref-card">
+          <p class="ref-quote">"Before, our records were scattered across paper forms and spreadsheets. With a few clicks the Parish Secretary and I view, update and report on member data accurately and securely."</p>
+          <p class="ref-cite"><strong>Fr Richard Aluwizio Njanje SAC</strong> · St Peter's Catholic Parish, Point Road · <span class="tabular">May 2025</span></p>
+        </article>
+
+        <article class="ref-card">
+          <p class="ref-quote">"The positive feedback from our parishioners was immediate. Many felt a renewed sense of connection upon receiving welcome messages, statements, and birthday wishes."</p>
+          <p class="ref-cite"><strong>Fr Sabelo Mkhize</strong> · St Vincent's Catholic Parish, Pelham (PMB)</p>
+        </article>
+      </div>
+
+      <div class="modal-footer">
+        <p class="modal-privacy">To respect clergy privacy, full signed parish letterhead copies are shared directly on request.</p>
+        <a
+          class="btn-primary"
+          id="cta-request-refs"
+          href="https://wa.me/27768750296?text=Good%20day%20Dr%20Nyamunda.%20Please%20share%20the%20full%20signed%20parish%20reference%20letters%20for%20St%20Joseph's%20Parish%20(Fr%20Mthembu)."
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Request full signed testimonials
+        </a>
+        <a
+          class="cta-email-link"
+          id="cta-request-refs-email"
+          href="mailto:john@laetare.co.za?subject=Request%20for%20Signed%20Parish%20References%20%E2%80%94%20St%20Joseph's%20Parish"
+        >Or request by email</a>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
